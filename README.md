@@ -117,3 +117,55 @@ nmap -sn $rng
 
 ---
 
+
+---
+
+## Avatar Builder Page (React + Three.js)
+
+This repository now includes a front-end avatar customization page built with React, `@react-three/fiber`, and `@react-three/drei`.
+
+### Run locally
+
+```bash
+npm install
+npm run dev
+```
+
+Then open the Vite URL (usually `http://localhost:5173`).
+
+### How avatar selection works
+
+- Three base avatars are defined in `src/data/avatars.ts`.
+- Clicking a card in the selector updates `config.avatarId`.
+- The preview scene re-renders and loads the selected base `.glb` model.
+
+### How item selection works
+
+- Glasses and shirts are selected from dropdowns in the controls panel.
+- The active IDs (`glassesId`, `shirtId`) are kept in a single `AvatarConfig` object.
+- On change, the active avatar preview updates immediately by loading/swapping the matching GLB assets.
+
+### How hair color is applied
+
+- Hair color is stored as `config.hairColor`.
+- `AvatarModel` traverses meshes and looks for hair mesh names like `Hair`, `hair_mesh`, or names containing `hair`.
+- If a color-capable material is found, it applies the selected color directly to that material.
+
+### Replace placeholder assets with real GLB files
+
+Replace the files at the following paths with your production models while keeping file names the same:
+
+```text
+public/assets/avatars/avatar1.glb
+public/assets/avatars/avatar2.glb
+public/assets/avatars/avatar3.glb
+
+public/assets/glasses/glasses1.glb
+public/assets/glasses/glasses2.glb
+
+public/assets/shirts/shirt1.glb
+public/assets/shirts/shirt2.glb
+public/assets/shirts/shirt3.glb
+```
+
+If your real models use different node names for hair/head/torso anchors, update the name matching logic in `src/components/AvatarModel.tsx`.
